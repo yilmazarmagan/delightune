@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Lokum kontrol sayfası</title>
+<style>body{margin:0;font:14px Bricolage}div{padding:22px;display:grid;grid-template-columns:repeat(7,auto);gap:12px;justify-content:start}.g{background:#D6DED6}.n{background:#26302E}.k{grid-template-columns:repeat(14,auto);gap:0;padding:14px 22px}</style>
+<script type="module">
+import '../src/fonts.css';
+import { lokumCiz } from '../src/render/lokumShader.ts';
+import { rakamMaskesi } from '../src/render/rakam.ts';
+await Promise.all([document.fonts.load('700 40px Bricolage', '0123456789')]);
+const dpr = devicePixelRatio;
+let ms = 0, k = 0;
+for (const [cls, css, isik] of [['g', 150, 1], ['n', 150, .8], ['g k', 58, 1], ['n k', 58, .8]]) {
+  const d = document.createElement('div'); d.className = cls; document.body.append(d);
+  for (const [lv, o] of [...Array.from({ length: 11 }, (_, i) => [i + 1, {}]), [0, {}], [0, { catlak: true }], [5, { pudrali: true }]]) {
+    const n = Math.round(css * 1.08 * dpr), c = document.createElement('canvas');
+    c.width = c.height = n; c.style.width = css * 1.08 + 'px';
+    const t = performance.now();
+    const px = lokumCiz(lv, n, { ...o, isik, rakam: lv ? rakamMaskesi(lv, n * .82) : undefined });
+    ms += performance.now() - t; k++;
+    c.getContext('2d').putImageData(new ImageData(px, n, n), 0, 0); d.append(c);
+  }
+}
+document.title = 'hazır ' + (ms / k).toFixed(1) + ' ms';
+</script>

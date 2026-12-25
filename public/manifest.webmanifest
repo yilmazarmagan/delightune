@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "Delightune", "short_name": "Delightune", "description": "Merge, grow and box Turkish delight.",
+  "lang": "en", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#EFD9D8", "theme_color": "#EFD9D8",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

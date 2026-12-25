@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>…</title><script type="module">
+import { Grafik } from '../src/audio/ses.ts';
+import { LOKUMLAR } from '../src/lokumlar.ts';
+const son = [];
+const olc = async (ad, sn, f) => {
+  const ac = new OfflineAudioContext(2, sn * 44100, 44100), g = new Grafik(ac);
+  await f(g, ac);
+  const b = await ac.startRendering(), d = b.getChannelData(0);
+  let tepe = 0, enerji = 0, zc = 0, atla = 0, kirp = 0, ses = 0;
+  for (let i = 1; i < d.length; i++) {
+    const a = Math.abs(d[i]); tepe = Math.max(tepe, a); enerji += a * a; if (a >= .999) kirp++;
+    atla = Math.max(atla, Math.abs(d[i] - d[i - 1]));
+    if (a > .003) { ses++; if ((d[i] > 0) !== (d[i - 1] > 0)) zc++; }
+  }
+  // Tayf ağırlık merkezi (kaba): sıfır geçişi sıklığı
+  son.push([ad, 'tepe', tepe.toFixed(2), 'rms', Math.sqrt(enerji / d.length).toFixed(3), 'kabaca Hz', Math.round(zc / Math.max(1, ses) * 22050), 'en büyük sıçrama', atla.toFixed(2), 'kırpılan', kirp].join(' '));
+};
+for (const lv of [1, 6, 11]) await olc('nota ' + LOKUMLAR[lv].ad.tr, 2, (g) => g.nota(lv));
+await olc('iniş', 1, (g) => g.inis(3)); await olc('kurdele', 1, (g) => g.kurdele());
+await olc('taş çatlak', 1, (g) => g.tas(false)); await olc('taş kırık', 1.5, (g) => g.tas(true));
+await olc('eğme', 1.2, (g) => g.egme(1)); await olc('zincir 5', 2, (g) => g.birlesme(6, 5));
+await olc('şölen', 4, (g) => g.solen()); await olc('kapanış', 3, (g) => g.kapanis());
+await olc('şarkı', 6, (g) => { let t = 0; [[1, 4, 2, 6, 3], [2, 5, 3, 1, 7], [1, 2, 3, 4, 8]].forEach((k, i) => t += g.olcu(k, i, t, i === 2)); });
+await olc('yığılma: 60 ses aynı anda', 2, (g) => { for (let i = 0; i < 60; i++) g.nota(1 + i % 11, .44); g.solen(); g.tas(true); g.egme(1); });
+const ac = new OfflineAudioContext(1, 44100 * 10, 44100), g = new Grafik(ac), t0 = performance.now();
+for (let l = 1; l < 12; l++) g.notaTampon(LOKUMLAR[l].hz); son.push('11 nota üretimi ' + (performance.now() - t0).toFixed(0) + ' ms');
+console.log(son.join('\n')); document.title = 'hazır';
+</script>

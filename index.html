@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Delightune</title>
+<meta name="description" content="Lokumları birleştir, büyüt, kutula.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFD9D8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Delightune">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./ikon-192.png">
+<link rel="apple-touch-icon" href="./ikon-180.png">
+<script>
+/* Seçilen tema ilk boyamadan önce uygulanır; yanlış renk bir an bile görünmez. */
+(function () {
+  var t = 'sistem';
+  try { t = JSON.parse(localStorage.getItem('pudra.defter.1')).ayar.tema; } catch (e) {}
+  var koyu = t === 'koyu' || (t !== 'acik' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.vakit = koyu ? 'gece' : 'gunduz';
+})();
+</script>
+</head>
+<body>
+<canvas id="isik" aria-hidden="true"></canvas>
+<canvas id="raf" aria-hidden="true"></canvas>
+<canvas id="sahne" aria-label="Oyun tepsisi"></canvas>
+<div id="arayuz">
+  <div id="puanlar"><div class="bilgi"><span id="puanAd"></span><b id="puan">0</b></div><div class="bilgi"><span id="buyukAd"></span><b id="buyuk">2</b></div></div>
+  <div id="sirada" class="bilgi"><span id="siradaAd"></span><i id="siradaYer"></i></div>
+  <button id="ayar" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 8h7M17 8h3M4 16h3M13 16h7"/><circle cx="14" cy="8" r="2.6"/><circle cx="10" cy="16" r="2.6"/></svg></button>
+  <div id="egme"><button id="sol" aria-label="Sola eğ"><svg viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h16"/></svg></button><div id="haklar" role="img"></div><button id="sag" aria-label="Sağa eğ"><svg viewBox="0 0 24 24"><path d="m14 6 6 6-6 6M20 12H4"/></svg></button></div>
+</div>
+<p id="ipucu" role="status"></p>
+<div id="perde" hidden><section id="levha" role="dialog" aria-modal="true" aria-labelledby="baslik"></section></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
