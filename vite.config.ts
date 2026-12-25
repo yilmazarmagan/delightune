@@ -11,7 +11,8 @@ function cevrimdisi(): Plugin {
     configResolved(c) { kok = join(c.root, c.build.outDir); },
     closeBundle() {
       const gez = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? gez(join(d, e.name)) : [join(d, e.name)]));
-      const dosyalar = gez(kok).filter((f) => !f.endsWith('sw.js')).sort();
+      // Gizli dosyaları (.nojekyll) sunucu vermeyebilir; tek eksik dosya bütün çevrimdışı kurulumu bozar.
+      const dosyalar = gez(kok).filter((f) => !/(^|[\\/])(sw\.js|\.[^\\/]+)$/.test(f)).sort();
       const surum = createHash('sha256');
       for (const f of dosyalar) surum.update(f).update(readFileSync(f));
       const liste = ['./', ...dosyalar.map((f) => './' + relative(kok, f).split(sep).join('/'))];
